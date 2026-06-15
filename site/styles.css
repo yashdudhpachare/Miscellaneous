@@ -1,0 +1,189 @@
+/* Theme pulled from the "Miscellaneous" PDF deck:
+   dark olive-green graph-paper background, neon-green accents,
+   khaki/mustard curve shapes, cream text, bold black titles. */
+
+:root {
+  --olive-bg:   #3c3f22;
+  --olive-deep: #2f3119;
+  --lime:       #7bd80f;
+  --lime-soft:  #a9e25b;
+  --khaki:      #c3b84e;
+  --khaki-soft: #d8cf7a;
+  --cream:      #f1ead2;
+  --ink:        #14160a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--cream);
+  background-color: var(--olive-bg);
+  /* graph-paper grid + subtle depth, matching the deck */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(120% 80% at 50% 0%, #474a2a 0%, var(--olive-bg) 55%, var(--olive-deep) 100%);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding: clamp(28px, 5vw, 72px);
+}
+
+/* decorative khaki road curve in the corner */
+.road {
+  position: absolute;
+  top: -140px;
+  left: -160px;
+  width: 460px;
+  height: 460px;
+  border: 70px solid var(--khaki);
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  opacity: 0.9;
+  z-index: 0;
+}
+.road::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 2px dashed var(--olive-deep);
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto clamp(32px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.title {
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  color: var(--cream);
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(20, 22, 10, 0.25);
+}
+
+.intro {
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.65;
+  max-width: 46ch;
+  color: var(--cream);
+}
+.intro strong { color: var(--lime-soft); font-weight: 700; }
+.cap {
+  font-size: 1.9em;
+  font-weight: 800;
+  color: var(--khaki-soft);
+  line-height: 0;
+}
+
+/* CARDS */
+.grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.card {
+  background: rgba(20, 22, 10, 0.45);
+  border: 3px solid var(--lime);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.thumb {
+  background: var(--olive-deep);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 3px solid var(--lime);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.meta { padding: clamp(18px, 2.5vw, 26px); display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+.tag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--lime);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.meta h2 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.desc { font-size: 15px; line-height: 1.6; color: rgba(241, 234, 210, 0.82); flex: 1; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+.btn {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 11px 20px;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
+  border: 2px solid var(--lime);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn:hover { background: var(--lime-soft); border-color: var(--lime-soft); }
+
+/* FOOTER */
+.foot {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: clamp(40px, 6vw, 80px) auto 0;
+  text-align: right;
+}
+.thanks {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(30px, 5vw, 54px);
+  color: var(--lime-soft);
+}
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .road { opacity: 0.5; }
+}
